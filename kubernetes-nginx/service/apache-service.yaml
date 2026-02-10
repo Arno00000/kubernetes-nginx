@@ -1,0 +1,13 @@
+# Service do Apache: endereço fixo para os pods Apache dentro do cluster
+apiVersion: v1
+kind: Service
+metadata:
+  name: apache-service
+  namespace: test
+spec:
+  type: ClusterIP
+  selector:
+    app: apache
+  ports:
+    - port: 80
+      targetPort: 80

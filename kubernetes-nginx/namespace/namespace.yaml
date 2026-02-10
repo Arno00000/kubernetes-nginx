@@ -1,0 +1,11 @@
+# Cria um namespace para isolar todos os recursos do projeto
+apiVersion: v1
+kind: Namespace
+metadata:
+  # Nome do namespace
+  name: test
+
+  # Labels ajudam na organização e filtros
+  labels:
+    project: kubernetes-nginx
+    environment: test

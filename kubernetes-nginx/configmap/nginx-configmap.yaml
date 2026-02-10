@@ -1,0 +1,74 @@
+# ConfigMap do Nginx:
+# - nginx.conf customizado
+# - index.html com uma página mais completa (não fica "em branco")
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: test
+data:
+  # Configuração principal do Nginx
+  nginx.conf: |
+    events {}
+
+    http {
+      server {
+        listen 80;
+
+        # Health check simples (útil para readiness/liveness)
+        location /health {
+          return 200 'OK';
+          add_header Content-Type text/plain;
+        }
+
+        # Conteúdo estático
+        location / {
+          root /usr/share/nginx/html;
+          index index.html;
+          try_files $uri $uri/ =404;
+        }
+      }
+    }
+
+  # Página HTML do Nginx (copiada do arquivo web/nginx/index.html)
+  # (Você pode colar aqui o conteúdo se quiser manter tudo no YAML)
+  index.html: |
+    <!doctype html>
+    <html lang="pt-br">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Nginx | Kubernetes</title>
+      <style>
+        body{font-family:system-ui,Arial;margin:0;background:#0b1220;color:#e8eefc}
+        header{padding:24px 20px;border-bottom:1px solid #1e2a44}
+        main{padding:20px;max-width:980px;margin:auto}
+        .card{background:#101a33;border:1px solid #1e2a44;border-radius:14px;padding:16px;margin:12px 0}
+        code{background:#0b1220;padding:2px 6px;border-radius:8px}
+        .ok{color:#7CFC98}
+      </style>
+    </head>
+    <body>
+      <header>
+        <h1>Nginx rodando no Kubernetes <span class="ok">OK</span></h1>
+        <p>Projeto: <code>kubernetes-nginx</code> | Namespace: <code>test</code> | Porta externa: <code>8080</code></p>
+      </header>
+      <main>
+        <div class="card">
+          <h2>O que isso prova?</h2>
+          <ul>
+            <li>Container Nginx em um Deployment (escala e rollout)</li>
+            <li>Configuração externa via ConfigMap (nginx.conf + index.html)</li>
+            <li>Exposição via Service</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Rotas úteis</h2>
+          <ul>
+            <li><code>/</code> Página principal</li>
+            <li><code>/health</code> Health check (200 OK)</li>
+          </ul>
+        </div>
+      </main>
+    </body>
+    </html>

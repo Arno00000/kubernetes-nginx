@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apache | Kubernetes</title>
+  <style>
+    body{font-family:system-ui,Arial;margin:0;background:#15110b;color:#fff7e6}
+    header{padding:24px 20px;border-bottom:1px solid #3d2e1c}
+    main{padding:20px;max-width:980px;margin:auto}
+    .card{background:#1d160d;border:1px solid #3d2e1c;border-radius:14px;padding:16px;margin:12px 0}
+    code{background:#15110b;padding:2px 6px;border-radius:8px}
+    .ok{color:#ffd36a}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Apache HTTPD rodando no Kubernetes <span class="ok">OK</span></h1>
+    <p>Projeto: <code>kubernetes-nginx</code> | Namespace: <code>test</code> | Porta externa: <code>8081</code></p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>O que isso prova?</h2>
+      <ul>
+        <li>Container Apache em Deployment separado (independente do Nginx)</li>
+        <li>Conteúdo servido via ConfigMap (index.html)</li>
+        <li>Service próprio e teste por porta distinta</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Observação</h2>
+      <p>Este serviço pode escalar sem afetar o Nginx.</p>
+    </div>
+  </main>
+</body>
+</html>

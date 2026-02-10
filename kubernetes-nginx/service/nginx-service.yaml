@@ -1,0 +1,16 @@
+# Service expõe o deployment internamente no cluster
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  namespace: test
+spec:
+  # Tipo ClusterIP (padrão)
+  type: ClusterIP
+
+  selector:
+    app: nginx
+
+  ports:
+    - port: 80        # Porta do service
+      targetPort: 80 # Porta do container
